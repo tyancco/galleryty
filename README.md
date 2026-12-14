@@ -15,6 +15,21 @@
 
 전시 카드와 상세의 작가 이름은 모두 `/artists/{slug}/` 링크입니다.
 
+## 작가 전체 약력 PDF
+
+작가 페이지의 `Selected Exhibitions with TY` 아래에 **`Full CV (PDF)`** 버튼이 붙습니다. 값은 노션 `🎨 작가 아카이브 (Artists)` DB의 `전체 약력 PDF`(url) 속성이 원본입니다.
+
+```
+python3 cv_sync.py      # 노션 → cv_links.json (드라이브 공개 여부까지 확인)
+python3 build.py
+```
+
+`cv_links.json` 은 `{slug: {artist, url, public}}` 형태이고, `build.py` 는 링크가 있는 작가에게만 버튼을 만듭니다(드라이브 링크는 `uc?export=download` 주소로 바꿔 바로 내려받게 합니다). 링크가 없는 작가는 버튼이 생기지 않으므로, 노션에 주소만 채우고 `cv_sync.py` 를 돌리면 그대로 반영됩니다.
+
+공개용 PDF는 드라이브 `작가 약력 공개용 (galleryty.com)` 폴더에 사본으로 두고 **링크가 있는 모든 사용자(뷰어)** 로 공유합니다. 원본 약력 파일은 비공개로 그대로 둡니다.
+
+주소·점등 시간: 마산 창동 `동서북13길 17`(구 `창동 72번지`/`창동로 72`), 창동 쇼룸 `창동거리길 19`, 시간 표기는 `Lights on : 10 a.m. / Lights Off : 20 p.m.`
+
 ## 배포
 
 GitHub Pages는 **`gh-pages` 브랜치**를 게시 소스로 사용합니다.
