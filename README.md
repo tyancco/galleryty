@@ -7,7 +7,7 @@
 - `/` Home — 히어로, 현재·다음 전시(아트G 2026), 갤러리 소개, 방문 안내. 전시 목록은 홈에 두지 않고 `/exhibition/`·`/artfair/`에서만 봅니다(홈에 반복 노출하면 중복이라 제거).
 - `/exhibition/` 전시 아카이브 — 2014~2026년 갤러리 전시(개인전·기획전·교류전), 연도별 필터, 전시별 포스터·전경·작품 이미지
 - `/artfair/` 아트페어 아카이브 — 아트G·GIAF·BAMA·SumSum·서울아트쇼·아트부산 참가 기록
-- `/artists/{slug}/` 작가 36인 개별 페이지 — 대표작, 전시 이력, (이철호) 외부 포트폴리오 링크
+- `/artists/{slug}/` 작가 38인 개별 페이지 — 대표작, 전시 이력, `CV (PDF)`·`Portfolio` 링크 상자(자료가 있는 작가만)
 - `/artists/` 작가 목록 — 비공개(메뉴 미노출, `noindex`). 사이트맵에도 넣지 않습니다.
 - `/exhibitions/` 옛 주소 — `/exhibition/`·`/artfair/`로 보내는 리디렉트
 - `/about/` 연혁 — 2014 통영 개관 → 2020 마산 창동
@@ -15,16 +15,20 @@
 
 전시 카드와 상세의 작가 이름은 모두 `/artists/{slug}/` 링크입니다.
 
-## 작가 전체 약력 PDF
+## 작가 약력 PDF · 포트폴리오 링크
 
-작가 페이지의 `Selected Exhibitions with TY` 아래에 **`Full CV (PDF)`** 버튼이 붙습니다. 값은 노션 `🎨 작가 아카이브 (Artists)` DB의 `전체 약력 PDF`(url) 속성이 원본입니다.
+작가 페이지 상단(작가 이름·작가 노트 아래)에 **`CV (PDF)`**·**`Portfolio (PDF)`**·**`Portfolio`** 상자가 붙습니다. 값은 노션 `🎨 작가 아카이브 (Artists)` DB의 `전체 약력 PDF`(url) 속성이 원본입니다. 예전의 `작품 문의`·`전시 아카이브` 버튼은 페이지 흐름을 끊어 없앴습니다.
 
 ```
 python3 cv_sync.py      # 노션 → cv_links.json (드라이브 공개 여부까지 확인)
 python3 build.py
 ```
 
-`cv_links.json` 은 `{slug: {artist, url, public}}` 형태이고, `build.py` 는 링크가 있는 작가에게만 버튼을 만듭니다(드라이브 링크는 `uc?export=download` 주소로 바꿔 바로 내려받게 합니다). 링크가 없는 작가는 버튼이 생기지 않으므로, 노션에 주소만 채우고 `cv_sync.py` 를 돌리면 그대로 반영됩니다.
+`cv_links.json` 은 `{slug: {artist, url, public}}` 형태이고, `build.py` 는 링크가 있는 작가에게만 상자를 만듭니다(드라이브 링크는 `uc?export=download` 주소로 바꿔 바로 내려받게 합니다). 링크가 없는 작가는 상자가 생기지 않으므로, 노션에 주소만 채우고 `cv_sync.py` 를 돌리면 그대로 반영됩니다.
+
+- `CV (PDF)` — 약력 PDF인 작가 (기본값)
+- `Portfolio (PDF)` — PDF가 CV가 아니라 포트폴리오·아트북 성격인 작가. `data.py` 의 `PORTFOLIO_PDF` 집합에 slug를 적습니다 (진미정·설희숙·김진희).
+- `Portfolio` — 외부 웹 포트폴리오. `data.py` 의 작가 항목 `link` 값 (이철호 → `https://tyanc.net/leechulho/`).
 
 공개용 PDF는 드라이브 `작가 약력 공개용 (galleryty.com)` 폴더에 사본으로 두고 **링크가 있는 모든 사용자(뷰어)** 로 공유합니다. 원본 약력 파일은 비공개로 그대로 둡니다.
 

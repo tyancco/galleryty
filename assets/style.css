@@ -358,22 +358,23 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 .ap-work span{display:block;font-family:var(--sans);font-size:12px;color:var(--ink-mute);margin-top:7px;letter-spacing:.02em}
 .ap-note{font-size:14px;line-height:1.95;color:var(--ink-soft);margin-top:16px;max-width:48ch}
 .ap-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.ap-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:32px;max-width:470px}
+.ap-doc{display:flex;flex-direction:column;gap:7px;padding:17px 19px;border:1px solid var(--line);background:transparent;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.ap-doc-label{font-family:var(--serif);font-size:15px;line-height:1.2;letter-spacing:.01em}
+.ap-doc-sub{font-family:var(--sans);font-size:10px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);transition:color .3s var(--ease)}
+.ap-doc:hover{border-color:var(--ink);background:rgba(0,0,0,.025)}
+.ap-doc:hover .ap-doc-sub{color:var(--ink)}
 .ap-hist{padding:clamp(30px,4vw,56px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--line)}
 .ah-list{margin-top:18px}
 .ah-list li{border-bottom:1px solid var(--line-soft)}
-.ah-list a{display:grid;grid-template-columns:78px 1fr;gap:4px 18px;padding:15px 0;align-items:baseline}
+.ah-list a,.ah-list .ah-row{display:grid;grid-template-columns:78px 1fr;gap:4px 18px;padding:15px 0;align-items:baseline}
 .ah-year{font-size:11px;letter-spacing:.14em;color:var(--ink-mute)}
 .ah-list .ah-title{font-family:var(--serif);font-size:15.5px;line-height:1.5}
 .ah-list a:hover .ah-title{color:var(--accent)}
 .ah-list .ah-venue{grid-column:2;font-size:11.5px;color:var(--ink-mute)}
 
-/* ---------- full CV (PDF) ---------- */
+/* ---------- CV / Portfolio 상자 ---------- */
 .ah-list li:last-child{border-bottom:0}
-.ap-cv{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
-.ap-cv-txt{font-size:12.5px;line-height:1.7;color:var(--ink-mute);letter-spacing:.02em}
-.ap-cv-btn{display:inline-flex;align-items:center;gap:10px}
-.ap-cv-btn .cv-hint{font-size:9.5px;letter-spacing:.14em;color:var(--ink-mute)}
-.ap-cv-btn:hover .cv-hint{color:var(--ink)}
 
 /* ---------- unlisted artist index ---------- */
 .ar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px) clamp(12px,1.8vw,24px)}
@@ -393,10 +394,10 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 @media (max-width:860px){
   .ap-grid{grid-template-columns:1fr}
   .ap-fig img{max-height:60vh}
-  .ah-list a{grid-template-columns:62px 1fr;gap:2px 14px}
+  .ah-list a,.ah-list .ah-row{grid-template-columns:62px 1fr;gap:2px 14px}
 }
 @media (max-width:640px){
-  .ap-cv{align-items:flex-start;gap:12px}
+  .ap-docs{grid-template-columns:1fr;max-width:none}
 }
 @media (max-width:640px){
   .ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
