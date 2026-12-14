@@ -50,6 +50,9 @@
         if (hit) shown++;
       });
       if (empty) empty.hidden = shown !== 0;
+      document.querySelectorAll('.year-head').forEach(function (h) {
+        h.style.display = (key === 'all' || h.getAttribute('data-year') === key) ? '' : 'none';
+      });
       chips.forEach(function (c) {
         c.classList.toggle('is-on', c.getAttribute('data-filter') === key);
       });

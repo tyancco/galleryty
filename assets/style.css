@@ -46,6 +46,13 @@ em{font-style:italic}
   border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease);
 }
 .nav.is-scrolled{border-bottom-color:var(--line-soft);background:rgba(250,248,244,.94)}
+body.home .nav:not(.is-scrolled){background:transparent;backdrop-filter:none;border-bottom-color:transparent}
+body.home .nav:not(.is-scrolled) .brand-mark{color:#fff}
+body.home .nav:not(.is-scrolled) .brand-sub{color:rgba(255,255,255,.72)}
+body.home .nav:not(.is-scrolled) .nav-links a{color:rgba(255,255,255,.82)}
+body.home .nav:not(.is-scrolled) .nav-links a[aria-current="page"]{color:#fff}
+body.home .nav:not(.is-scrolled) .nav-links a::after{background:#fff}
+body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 .nav-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:baseline;gap:12px}
 .brand-mark{font-family:var(--serif);font-size:19px;letter-spacing:.26em;font-weight:400}
@@ -88,7 +95,9 @@ em{font-style:italic}
 
 /* ---------- shared ---------- */
 .sec-label{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:18px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,52px);flex-wrap:wrap}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.sec-head .sec-label{grid-column:1/-1;margin-bottom:10px}
+.sec-head h2{grid-column:1}
 .sec-head h2{font-size:clamp(24px,2.6vw,36px)}
 .sec-more{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .3s}
 .sec-more:hover{border-color:var(--ink)}
@@ -121,6 +130,7 @@ em{font-style:italic}
 .sel-card{display:block}
 .sel-fig{margin:0 0 16px;background:var(--paper-2);overflow:hidden;aspect-ratio:4/5;position:relative}
 .sel-fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s var(--ease)}
+.sel-fig img.is-poster{object-fit:contain;background:#f1ede4;padding:14px}
 .sel-card:hover .sel-fig img{transform:scale(1.035)}
 .sel-fig .cover-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:linear-gradient(160deg,#f1ede4,#e6e0d3)}
 .cover-type .ct-year{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink-mute)}
@@ -187,12 +197,16 @@ em{font-style:italic}
 .ex-btn{display:block;width:100%;text-align:left;padding:0}
 .ex-fig{margin:0 0 14px;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2);position:relative}
 .ex-fig img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.ex-fig img.is-poster{object-fit:contain;background:#f1ede4;padding:10px}
 .ex-btn:hover .ex-fig img{transform:scale(1.03)}
 .ex-fig .cover-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;background:linear-gradient(155deg,#f2eee5,#e7e1d4)}
 .ex-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:7px}
 .ex-title{font-size:clamp(15px,1.35vw,18px);line-height:1.4;margin-bottom:5px}
 .ex-artist{font-size:12.5px;color:var(--ink-soft)}
 .empty-msg{text-align:center;padding:60px 0;color:var(--ink-mute)}
+.year-head{grid-column:1/-1;font-size:clamp(17px,1.6vw,21px);letter-spacing:.04em;color:var(--accent);
+  margin:clamp(18px,3vw,34px) 0 2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.year-head:first-child{margin-top:0}
 
 /* ---------- overlay ---------- */
 .overlay{position:fixed;inset:0;z-index:120;background:var(--paper);overflow:auto;opacity:0;transition:opacity .3s var(--ease)}
