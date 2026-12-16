@@ -492,3 +492,9 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
   .qi-row,.qi-options{grid-template-columns:1fr}
   .qi-actions{align-items:flex-start;flex-direction:column}
 }
+
+/* ── bilingual support (2026-12-17) ─────────────────────────── */
+.en-line{display:block;margin-top:5px;font-size:12.5px;line-height:1.7;letter-spacing:.01em;color:var(--ink-mute);font-weight:300}
+.h-en{display:block;margin-top:.55em;font-family:var(--sans);font-weight:300;font-size:.42em;letter-spacing:.04em;color:var(--ink-mute);line-height:1.5}
+.nl-btn em{font-style:normal;font-size:.92em;letter-spacing:.08em;color:var(--ink-mute);margin-left:.4em}
+.nl-consent em{display:block;font-style:normal;margin-top:2px;color:var(--ink-mute)}
