@@ -446,3 +446,49 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 @media (max-width:640px){
   .ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ---------- quick inquiry embedded form ---------- */
+.quick-inquiry .qi-lead .en-line{display:block;margin-top:3px;font-size:12px;line-height:1.7;color:var(--ink-mute)}
+.quick-inquiry .qi-form{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.qi-row{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.qi-field{min-width:0;margin-top:14px}
+.qi-row .qi-field{margin-top:0}
+.qi-field label,.qi-field legend{display:block;padding:0;margin-bottom:7px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);line-height:1.6}
+.qi-field label .en,.qi-field legend .en{margin-left:5px}
+.qi-field label .req,.qi-field legend .req{margin-left:5px;color:var(--accent)}
+.qi-form input[type="text"],.qi-form textarea{width:100%;display:block;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:9px 0;font-family:var(--sans);font-size:14px;font-weight:300;line-height:1.6;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .3s}
+.qi-form input[type="text"]::placeholder,.qi-form textarea::placeholder{color:#a9a49a}
+.qi-form input[type="text"]:focus,.qi-form textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.qi-form input[aria-invalid="true"],.qi-form textarea[aria-invalid="true"]{border-bottom-color:#9a3b32}
+.qi-form textarea{resize:vertical;min-height:76px}
+.qi-type{border:0;padding:0;margin:18px 0 0}
+.qi-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qi-options label{position:relative;display:flex;align-items:flex-start;gap:9px;margin:0;padding:10px 12px;border:1px solid var(--line);cursor:pointer;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);line-height:1.55;transition:border-color .25s var(--ease),background .25s var(--ease)}
+.qi-options label:hover{border-color:var(--ink)}
+.qi-options input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.qi-options label::before{content:"";flex:0 0 auto;width:12px;height:12px;margin-top:4px;border:1px solid var(--ink-mute);border-radius:50%;transition:border-color .25s var(--ease),background .25s var(--ease)}
+.qi-options label:has(input:checked){border-color:var(--ink);background:rgba(0,0,0,.035)}
+.qi-options label:has(input:checked)::before{border-color:var(--ink);background:radial-gradient(circle,var(--ink) 0 2.5px,transparent 3px)}
+.qi-options label:has(input:focus-visible){outline:1px solid var(--ink);outline-offset:2px}
+.qi-options span{display:block}
+.qi-options em{display:block;font-style:normal;margin-top:2px;font-size:10.5px;letter-spacing:.03em;color:var(--ink-mute)}
+.qi-consent{display:flex;align-items:flex-start;gap:9px;margin-top:18px;font-size:12px;line-height:1.7;color:var(--ink-soft);cursor:pointer}
+.qi-consent input{flex:0 0 auto;width:15px;height:15px;margin-top:3px;accent-color:var(--ink)}
+.qi-consent em{display:block;font-style:normal;margin-top:2px;font-size:11px;color:var(--ink-mute)}
+.qi-consent a{border-bottom:1px solid var(--line);white-space:nowrap}
+.qi-consent a:hover{border-color:var(--ink)}
+.qi-msg{margin-top:10px;min-height:1.1em;font-size:12px;line-height:1.7}
+.qi-msg.is-err{color:#9a3b32}
+.qi-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.quick-inquiry .qi-submit{margin-top:0;padding:12px 22px;cursor:pointer}
+.qi-submit:disabled{opacity:.55;cursor:wait}
+.qi-secure{font-size:11px;letter-spacing:.02em;color:var(--ink-mute)}
+.qi-done{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.qi-done[hidden]{display:none}
+.qi-done-label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+.qi-done-title{font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink);margin-top:8px}
+.qi-done-text{margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+@media (max-width:640px){
+  .qi-row,.qi-options{grid-template-columns:1fr}
+  .qi-actions{align-items:flex-start;flex-direction:column}
+}
