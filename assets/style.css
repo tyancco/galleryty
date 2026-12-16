@@ -372,6 +372,41 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 .ah-list .ah-title{font-family:var(--serif);font-size:15.5px;line-height:1.5}
 .ah-list a:hover .ah-title{color:var(--accent)}
 .ah-list .ah-venue{grid-column:2;font-size:11.5px;color:var(--ink-mute)}
+.ah-list .ah-title-en{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.02em;color:var(--ink-mute);margin-top:3px}
+
+/* ---------- 작가 페이지: 국영문 병기 본문 · 작품 · 평론 ---------- */
+.ap-note-en{font-size:12.5px;line-height:1.85;color:#585549;margin-top:10px;max-width:50ch}
+.ap-text{padding:clamp(40px,6vw,84px) 0 clamp(34px,5vw,64px);border-top:1px solid var(--line)}
+.bi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,64px);margin-top:6px}
+.bi-col{border-top:1px solid var(--line-soft);padding-top:20px}
+.bi-lab{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:14px}
+.bi-col p{font-size:14px;line-height:2;color:var(--ink-soft);margin:0 0 15px;max-width:46ch}
+.bi-en p{font-size:13.5px;line-height:1.95;color:#585549;max-width:48ch}
+.bi-src{margin-top:26px;font-size:11.5px;line-height:1.8;color:var(--ink-mute);border-top:1px solid var(--line-soft);padding-top:14px}
+.bi-src span{display:block}
+.ap-works{padding:clamp(34px,5vw,64px) 0 clamp(40px,6vw,84px);border-top:1px solid var(--line)}
+.wk-grid{columns:2;column-gap:clamp(14px,2.2vw,34px);margin-top:8px}
+.wk{margin:0 0 clamp(16px,2.6vw,34px);background:var(--paper-2);padding:clamp(6px,1vw,12px);break-inside:avoid}
+.wk img{display:block;width:100%;height:auto}
+.wk figcaption{font-family:var(--serif);font-size:13.5px;line-height:1.6;padding:12px 4px 4px}
+.wk figcaption span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.02em;color:var(--ink-mute);margin-top:4px}
+.ap-crit{padding:clamp(44px,6vw,90px) 0 clamp(40px,6vw,80px);background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.crit-h{font-size:clamp(21px,2.6vw,30px);line-height:1.4}
+.crit-h span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:var(--ink-mute);margin-top:10px}
+.crit-by{margin:16px 0 26px;font-size:12px;letter-spacing:.04em;color:var(--ink-soft)}
+.crit-by span{display:block;font-size:11px;color:var(--ink-mute);margin-top:3px}
+.ap-crit .bi-col{border-top-color:#d8d2c6}
+.ap-cat{padding:clamp(34px,5vw,64px) 0;border-top:1px solid var(--line-soft)}
+.cat-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.cat-h{font-size:clamp(18px,2.2vw,24px);line-height:1.45}
+.cat-h span{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);margin-top:8px}
+.cat-meta{margin-top:12px;font-size:11.5px;letter-spacing:.04em;color:var(--ink-mute)}
+.cat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(14px,2vw,32px)}
+.cat-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.cat-no{font-family:var(--serif);color:var(--ink)}
+.cat-size{color:var(--ink-mute);font-size:11.5px;letter-spacing:.02em}
+@media (max-width:860px){.bi{grid-template-columns:1fr}.cat-in{grid-template-columns:1fr}}
+@media (max-width:640px){.wk-grid{columns:1}}
 
 /* ---------- CV / Portfolio 상자 ---------- */
 .ah-list li:last-child{border-bottom:0}
