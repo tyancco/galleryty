@@ -402,8 +402,8 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 .cat-h{font-size:clamp(18px,2.2vw,24px);line-height:1.45}
 .cat-h span{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);margin-top:8px}
 .cat-meta{margin-top:12px;font-size:11.5px;letter-spacing:.04em;color:var(--ink-mute)}
-.cat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(14px,2vw,32px)}
-.cat-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.cat-list{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(18px,3vw,48px)}
+.cat-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;break-inside:avoid}
 .cat-no{font-family:var(--serif);color:var(--ink)}
 .cat-size{color:var(--ink-mute);font-size:11.5px;letter-spacing:.02em}
 @media (max-width:860px){.bi{grid-template-columns:1fr}.cat-in{grid-template-columns:1fr}}
