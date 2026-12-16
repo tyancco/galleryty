@@ -222,7 +222,7 @@
         fRadios = form.querySelectorAll('input[name="type"]'),
         busy = false,
         T = bi ? {
-          contact: '연락처(이메일 또는 인스타그램 아이디)를 입력해 주세요. Please enter your email or Instagram ID.',
+          contact: '연락처(이메일·전화번호 또는 인스타그램 아이디)를 입력해 주세요. Please enter your email, phone number, or Instagram ID.',
           type: '문의 유형을 선택해 주세요. Please select an inquiry type.',
           message: '한 줄 문의 내용을 입력해 주세요. Please write a short message.',
           consent: '개인정보 수집·이용에 동의해 주셔야 접수됩니다. Please agree to the privacy consent.',
@@ -230,7 +230,7 @@
           busy: '접수 중… Sending…',
           fail: '접수하지 못했습니다. 잠시 후 다시 시도하시거나 official@tyanc.net으로 연락 주세요. Could not send — please try again or email official@tyanc.net.'
         } : {
-          contact: '연락처(이메일 또는 인스타그램 아이디)를 입력해 주세요.',
+          contact: '연락처(이메일·전화번호 또는 인스타그램 아이디)를 입력해 주세요.',
           type: '문의 유형을 선택해 주세요.',
           message: '한 줄 문의 내용을 입력해 주세요.',
           consent: '개인정보 수집·이용에 동의해 주셔야 문의를 접수할 수 있습니다.',
