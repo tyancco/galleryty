@@ -34,6 +34,21 @@ python3 build.py
 
 주소·점등 시간: 마산 창동 `동서북13길 17`(구 `창동 72번지`/`창동로 72`), 창동 쇼룸 `창동거리길 19`, 시간 표기는 `Lights on : 10 a.m. / Lights Off : 20 p.m.`
 
+## 작가 페이지의 국영문 병기 본문 · 작품 · 평론
+
+작가 페이지는 `data.py` 작가 항목의 아래 선택 키가 있을 때만 해당 구역을 만듭니다. 값이 없는 작가는 지금처럼 이름·대표작·전시 이력만 나오므로, 자료가 들어온 작가에게만 키를 더하면 됩니다.
+
+| 키 | 페이지 구역 | 내용 |
+| --- | --- | --- |
+| `note` / `note_en` | 상단 소개 | 짧은 소개(국문·영문) |
+| `statement` | `Artist's Note · 작가 노트` | `label`·`label_en`·`ko`·`en`·`source`·`source_en`. 문단은 `\n\n` 으로 나눔 |
+| `works` | `Works · 작품` | `img`(downloads 기준 경로)·`cap`·`meta` 목록. `build.py` 가 `assets/artists/{slug}-w{n}.webp` 로 만듬 (크롭 없이 원본 비율) |
+| `critique` | `Critique · 평론` | `title`·`title_en`·`by`·`by_label`·`by_en`·`source`·`source_en`·`ko`·`en` |
+| `catalogue` | `Catalogue · 도록` | `label`·`label_en`·`meta`·`items`(번호, 규격) |
+| `hist` 항목의 `title_en` | 전시 이력 | 영문 전시명을 제목 아래 보조 줄로 표시 |
+
+국영문 본문은 2단(국문·English)으로 나란히 놓이고, 860px 이하에서는 위아래로 쌓입니다. 작품 이미지는 640px 이하에서 1단이 됩니다. 평론·작가노트 원문은 옮겨 적지 말고 원본 파일에서 그대로 넣습니다(오탈자가 생깁니다).
+
 ## 배포
 
 GitHub Pages는 **`gh-pages` 브랜치**를 게시 소스로 사용합니다.
