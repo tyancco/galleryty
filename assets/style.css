@@ -280,6 +280,14 @@ body.home .nav:not(.is-scrolled) .nav-toggle span:not(.sr-only){background:#fff}
 .c-list a{border-bottom:1px solid var(--line)}
 .c-note{font-size:12px;color:var(--ink-mute)}
 .map-links{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.quick-inquiry{border:1px solid var(--line);padding:clamp(20px,2.4vw,26px);margin-bottom:clamp(24px,3vw,32px);background:rgba(0,0,0,.015)}
+.quick-inquiry .qi-label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+.quick-inquiry .qi-label .dot{opacity:.5}
+.quick-inquiry .qi-lead{margin-top:10px;font-size:14px;line-height:1.85;color:var(--ink-soft);max-width:52ch}
+.quick-inquiry .btn{margin-top:16px}
+.quick-inquiry .btn .en{font-family:inherit;font-size:10px;letter-spacing:.16em;opacity:.7;margin-left:6px}
+.quick-inquiry .qi-note{margin-top:14px;font-size:12px;line-height:1.8;color:var(--ink-mute)}
+.quick-inquiry .qi-note a{border-bottom:1px solid var(--line)}
 .c-space{margin-top:26px;font-size:13px;color:var(--ink-mute)}
 .map-fig{margin:0;overflow:hidden;background:var(--paper-2)}
 .map-fig img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
